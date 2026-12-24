@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Directory</title>
+  <!-- Inline icon, so the browser does not request a missing favicon.ico -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%237c5cff'/></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div>
+        <h1>User Directory</h1>
+        <p>Find people by name, email address or company.</p>
+      </div>
+      <div class="search-box">
+        <label for="searchInput">Search users</label>
+        <input type="search" id="searchInput" placeholder="Try a name, email or company" autocomplete="off" disabled>
+      </div>
+    </header>
+
+    <!-- Loading state -->
+    <section id="loading" class="status" role="status">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading users…</p>
+    </section>
+
+    <!-- Error state -->
+    <section id="error" class="status" role="alert" hidden>
+      <h2>Could not load users</h2>
+      <p>Check your internet connection, then try again.</p>
+      <button type="button" id="retryBtn">Retry</button>
+    </section>
+
+    <!-- Results -->
+    <p id="resultCount" class="result-count" aria-live="polite" hidden></p>
+    <section id="userGrid" class="user-grid" aria-label="Users"></section>
+
+    <!-- No search matches -->
+    <section id="noResults" class="status" hidden>
+      <h2>No matching users</h2>
+      <p>Try a different name, email or company.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

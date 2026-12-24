@@ -1,0 +1,239 @@
+/* ---------- Theme colours ---------- */
+:root {
+  --bg: #0a1028;
+  --card: #131b3d;
+  --border: #29346a;
+  --text: #f1f3ff;
+  --muted: #a5aed6;
+  --purple: #8b6cff;
+  --blue: #4f9dff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Elements with the hidden attribute stay hidden, whatever their display style */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+/* ---------- Header and search ---------- */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.page-header p,
+.status p,
+.result-count {
+  color: var(--muted);
+}
+
+.search-box {
+  width: 100%;
+  max-width: 380px;
+}
+
+.search-box label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 13px 16px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+input:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+input:disabled {
+  opacity: 0.5;
+}
+
+.result-count {
+  margin-bottom: 16px;
+}
+
+/* ---------- User cards ---------- */
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.user-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.user-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+/* Circle showing the user's initials */
+.avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  color: #08102a;
+}
+
+.user-card h2 {
+  font-size: 1.1rem;
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  overflow-wrap: anywhere; /* long emails wrap instead of overflowing */
+}
+
+.details a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.details a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Loading, error and empty states ---------- */
+.status {
+  text-align: center;
+  padding: 70px 20px;
+}
+
+.spinner {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 16px;
+  border: 4px solid var(--border);
+  border-top-color: var(--purple);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+button {
+  margin-top: 18px;
+  padding: 11px 30px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: #6847e8;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #7b5cf5;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .container {
+    padding: 28px 16px;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .search-box {
+    max-width: none;
+  }
+
+  .user-grid {
+    grid-template-columns: 1fr; /* one card per row */
+  }
+}
+
+/* Respect the user's "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+  .user-card {
+    transition: none;
+  }
+
+  .user-card:hover {
+    transform: none;
+  }
+
+  .spinner {
+    animation-duration: 2s;
+  }
+}
